@@ -1,0 +1,91 @@
+:root{--bg:#F0D98C;--ink:#3a1410;--mute:#7a4a3f;--line:#d9c273;--accent:#C94B3C;--card:#f7e7b0;
+--display:"Archivo Black","Arial Black",Impact,sans-serif;--body:"Schibsted Grotesk","Helvetica Neue",Arial,sans-serif}
+@media (prefers-color-scheme:dark){:root{--bg:#24100d;--ink:#F0D98C;--mute:#c9b078;--line:#4a2a24;--accent:#e8806f;--card:#331813}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.05rem/1.6 var(--body)}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.wrap{max-width:1100px;margin:0 auto;padding:0 1.25rem}
+header.site{display:flex;justify-content:space-between;align-items:baseline;padding:1.5rem 0;gap:1rem;flex-wrap:wrap}
+header.site .name{font:700 1.15rem var(--display);text-decoration:none}
+header.site nav a{margin-left:1.25rem;color:var(--mute);text-decoration:none}
+header.site nav a:hover{color:var(--ink)}
+.hero{padding:4rem 0 3rem}
+.hero h1{font:800 clamp(2.6rem,9vw,6.5rem)/.95 var(--display);letter-spacing:-.03em;margin:0 0 1.25rem;max-width:14ch}
+.hero p{max-width:52ch;color:var(--mute);font-size:1.15rem;margin:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:1.5rem}
+.block{padding-bottom:3.5rem}
+.blockhead{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;margin-bottom:1.25rem;flex-wrap:wrap}
+.blockhead h2{font:700 1.6rem var(--display);margin:0}
+.pagetitle{font:800 clamp(2.2rem,7vw,4.5rem)/1 var(--display);letter-spacing:-.03em;margin:2rem 0 .75rem}
+.blurb{color:var(--mute);max-width:52ch;margin:0 0 2rem}
+.card{text-decoration:none;display:block}
+.card .thumb{aspect-ratio:16/9;background:var(--line);overflow:hidden;border-radius:4px}
+.card img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s}
+.card:hover img{transform:scale(1.04)}
+.card h2{font:700 1.2rem var(--display);margin:.7rem 0 .1rem}
+.card .meta{color:var(--mute);font-size:.95rem}
+.player{aspect-ratio:16/9;background:#000;border-radius:4px;overflow:hidden;margin-top:1rem}
+.player iframe{width:100%;height:100%;border:0;display:block}
+.player.fallback{display:grid;place-items:center;background-size:cover;background-position:center}
+.btn{display:inline-block;background:var(--accent);color:#fff;padding:.8rem 1.4rem;border-radius:4px;text-decoration:none;font-weight:600}
+.proj h1{font:800 clamp(2rem,6vw,4rem)/1 var(--display);letter-spacing:-.02em;margin:1.5rem 0 .5rem}
+.facts{display:flex;gap:2rem;flex-wrap:wrap;color:var(--mute);margin:0 0 1.5rem;padding:0;list-style:none}
+.facts b{display:block;color:var(--ink);font-weight:600}
+.proj p.desc{max-width:62ch}
+.pager{display:flex;justify-content:space-between;gap:1rem;border-top:1px solid var(--line);margin:3rem 0;padding-top:1.25rem}
+footer{border-top:1px solid var(--line);color:var(--mute);padding:1.5rem 0 3rem;font-size:.95rem}
+.empty{padding:3rem 0;color:var(--mute)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+/* Showcase (home, advertising, personal) */
+body.show{background:var(--stage,#5a0f1e);color:var(--fg,#f5f3ef);height:100svh;overflow:hidden;transition:background-color .6s,color .6s}
+body.show header.site{position:absolute;top:0;left:0;right:0;max-width:none;margin:0;padding:1.5rem 2.25rem;z-index:5}
+body.show header.site .name{font-weight:600;font-size:1.05rem}
+body.show header.site nav a{color:inherit;opacity:.75;font-size:.95rem}
+body.show header.site nav a:hover{opacity:1}
+.stage{position:relative;height:100svh;overflow:hidden}
+.slide{position:absolute;left:50%;top:50%;width:min(44vw,62svh);aspect-ratio:1/.9;transform:translate(-50%,calc(-50% + var(--d,0)*66svh));transition:transform .75s cubic-bezier(.65,0,.25,1),opacity .6s}
+.pill{display:block;width:100%;height:100%;border-radius:42%;overflow:hidden;background:#0003}
+.pill img{width:100%;height:100%;object-fit:cover;display:block;user-select:none}
+.info{position:absolute;left:clamp(1.5rem,7vw,7rem);top:50%;transform:translateY(-50%);max-width:min(30vw,26rem);opacity:0;pointer-events:none;transition:opacity .5s}
+.info.on{opacity:1;pointer-events:auto}
+.info .label,.info .sub{display:block;font-size:.9rem;opacity:.75}
+.info h2{font:600 clamp(2.2rem,5vw,4.5rem)/.98 var(--display);letter-spacing:-.03em;margin:.5rem 0 .75rem}
+.stage-empty{height:100svh;display:grid;place-content:center;text-align:center;padding:2rem}
+.stage-empty h1{font:600 clamp(2.5rem,7vw,5rem) var(--display);letter-spacing:-.03em;margin:0 0 .5rem}
+@media (max-width:760px){
+  .slide{width:80vw;top:42%}
+  .info{left:1.5rem;right:1.5rem;top:auto;bottom:2.5rem;transform:none;max-width:none}
+  .info h2{font-size:2.3rem}
+}
+@media (prefers-reduced-motion:reduce){.slide,.info,body.show{transition:none}}
+
+.info h2,.proj h1,.stage-empty h1,.pagetitle{font-family:var(--display);font-weight:400;text-transform:uppercase;letter-spacing:-.01em;line-height:.95}
+.info h2{font-size:clamp(2rem,4.4vw,4rem)}
+header.site .name{font-family:var(--display);font-weight:400;letter-spacing:0}
+@media (min-width:761px){
+  .info{max-width:calc(50vw - min(22vw,31svh) - clamp(1.5rem,7vw,7rem) - 1rem)}
+  .info h2{font-size:clamp(1.6rem,3.3vw,3.4rem);overflow-wrap:anywhere}
+}
+@media (max-width:760px){.info h2{font-size:2.1rem}}
+@media (max-width:760px){
+  body.show header.site{padding:1.1rem 1.25rem}
+  body.show header.site nav a{font-size:.85rem;margin-left:.9rem}
+  body.show header.site nav a:first-child{display:none}
+  .slide:not([style*="opacity: 1"]){visibility:hidden}
+  .info{z-index:2}
+}
+
+.player.ig{aspect-ratio:auto;height:min(760px,85svh);max-width:540px;margin-inline:auto;background:#fff}
+.pill .ph{display:grid;place-items:center;width:100%;height:100%;padding:1rem;text-align:center;font:600 1rem var(--body);background:#0002;color:inherit}
+@media (min-width:761px){
+  .info{--iw:calc(50vw - min(22vw,31svh) - clamp(1.5rem,7vw,7rem) - 1rem);max-width:var(--iw)}
+  .info h2{font-size:clamp(1.1rem,calc(var(--iw) / 8.6),3.2rem);overflow-wrap:break-word}
+}
+
+.pill img{object-position:50% 25%}
+.info.intro .about{margin:.9rem 0 0;font-size:.98rem;line-height:1.5;opacity:.9}
+.info .hint{display:block;margin-top:1.25rem;font-size:.85rem;opacity:.7}
+@media (max-width:760px){.info .hint{display:none}.info.intro .about{font-size:.9rem;margin-top:.6rem}}
