@@ -7,7 +7,7 @@
     "role": "Creative Director",
     "year": 2025,
     "video": "https://www.instagram.com/disneystudiossg/reel/DKf6Tjiyqjj/",
-    "thumbnail": "",
+    "thumbnail": "images/lilo-stitch.png",
     "description": "A playful spin on the expectation vs. reality format, contrasting Stitch's expected chaos with the unexpected, heartwarming reality of having him in your Ohana."
   },
   {
@@ -18,7 +18,7 @@
     "role": "Creative Director, Copywriter",
     "year": 2025,
     "video": "https://www.instagram.com/disneystudiossg/p/DK3XUGpMM_j/",
-    "thumbnail": "",
+    "thumbnail": "images/elio-grigon.png",
     "extra": [
       {
         "label": "Malaysia",
@@ -39,7 +39,7 @@
     "role": "Creative Director",
     "year": 2025,
     "video": "https://www.instagram.com/marvelsingapore/reel/DMefeAFBXU4/",
-    "thumbnail": "",
+    "thumbnail": "images/fantastic-four-pedro.png",
     "description": "Leveraged a trending audio to hype Pedro Pascal as Mr. Fantastic, showcasing his superhero prowess and the actor's swoon-worthy charm."
   },
   {
@@ -50,7 +50,7 @@
     "role": "Creative Director",
     "year": 2025,
     "video": "https://www.instagram.com/marvelsingapore/p/DId26GrhERq/",
-    "thumbnail": "",
+    "thumbnail": "images/thunderbolts.png",
     "description": "A playful carousel for Marvel Studios' Thunderbolts, using witty wordplay on different types of bolts to introduce the film's ensemble of characters."
   },
   {
@@ -85,16 +85,5 @@
     "video": "https://www.facebook.com/jollibee/videos/jollibee-crisscut-fries-out-of-the-ordinary-fries-experience/467810334657941/",
     "thumbnail": "",
     "description": "An action-packed launch film for Jollibee's seasonal Crisscut Fries, casting Liza Soberano in an unexpected role to bring the product's out-of-the-ordinary cut to life."
-  },
-  {
-    "slug": "furla-45s",
-    "category": "advertising",
-    "title": "Furla 45s",
-    "client": "Furla",
-    "role": "",
-    "year": 2021,
-    "video": "https://youtu.be/D77-3dsR794",
-    "thumbnail": "",
-    "description": ""
   }
 ]

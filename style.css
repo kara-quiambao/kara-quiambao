@@ -84,3 +84,8 @@ header.site .name{font-family:var(--display);font-weight:400;letter-spacing:0}
   .info{--iw:calc(50vw - min(22vw,31svh) - clamp(1.5rem,7vw,7rem) - 1rem);max-width:var(--iw)}
   .info h2{font-size:clamp(1.1rem,calc(var(--iw) / 8.6),3.2rem);overflow-wrap:break-word}
 }
+
+.pill img{object-position:50% 25%}
+.info.intro .about{margin:.9rem 0 0;font-size:.98rem;line-height:1.5;opacity:.9}
+.info .hint{display:block;margin-top:1.25rem;font-size:.85rem;opacity:.7}
+@media (max-width:760px){.info .hint{display:none}.info.intro .about{font-size:.9rem;margin-top:.6rem}}

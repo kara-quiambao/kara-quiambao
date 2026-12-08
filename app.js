@@ -1,6 +1,6 @@
 (function(){
 const CATS={advertising:{label:"Advertising",page:"advertising.html",blurb:"Campaigns and films made for brands."},personal:{label:"Personal projects",page:"personal.html",blurb:"Work made outside of client briefs."}};
-const SITE={name:"Kara Quiambao",tagline:"Creative Director, writer and brand storyteller.",email:"you@example.com"};
+const SITE={name:"Kara Quiambao",role:"Creative Director & Copywriter",about:"A selection of works that brings together human insights, creative thinking, and thoughtful craft.",photo:"images/profile.jpg",email:"you@example.com"};
 
 function el(tag,attrs,kids){const e=document.createElement(tag);
   for(const k in(attrs||{})){if(k==="text")e.textContent=attrs[k];else e.setAttribute(k,attrs[k]);}
@@ -38,7 +38,7 @@ function player(p){
 function chrome(){
   const h=el("header",{class:"site wrap"},[
     el("a",{class:"name",href:"index.html",text:SITE.name}),
-    el("nav",{},[el("a",{href:"index.html",text:"Work"}),el("a",{href:"advertising.html",text:"Advertising"}),el("a",{href:"personal.html",text:"Personal projects"}),el("a",{href:"mailto:"+SITE.email,text:"Contact"})])]);
+    el("nav",{},[el("a",{href:"index.html#work",text:"Work"}),el("a",{href:"advertising.html",text:"Advertising"}),el("a",{href:"personal.html",text:"Personal projects"}),el("a",{href:"mailto:"+SITE.email,text:"Contact"})])]);
   document.body.prepend(h);
   if(document.body.dataset.page==="project")document.body.append(el("footer",{},[el("div",{class:"wrap",text:"© "+new Date().getFullYear()+" "+SITE.name})]));}
 
@@ -54,30 +54,44 @@ function bigThumb(p){
   if(p.thumbnail||!id)return p.thumbnail;
   return"https://img.youtube.com/vi/"+id+"/maxresdefault.jpg";}
 
-function showcase(list,heading){
+function showcase(list,heading,withIntro){
   const main=document.getElementById("app");
   document.body.classList.add("show");
-  if(!list.length){main.append(el("div",{class:"stage-empty"},[el("h1",{text:heading||SITE.name}),
+  if(!list.length&&!withIntro){main.append(el("div",{class:"stage-empty"},[el("h1",{text:heading||SITE.name}),
     el("p",{text:"Nothing here yet. Add an entry to projects.json with the matching category."})]));return;}
+  const items=(withIntro?[{intro:true}]:[]).concat(list);
+  const off=withIntro?1:0;
+  let cur=(withIntro&&location.hash==="#work"&&list.length)?1:0,lock=false;
   const stage=el("div",{class:"stage"});
-  const slides=list.map((p,i)=>{
-    const t=bigThumb(p);
-    let img;
-    if(t){img=el("img",{src:t,alt:"",draggable:"false"});img.onerror=function(){const f=thumb(p);if(f&&img.src!==f)img.src=f;};}
-    else img=el("span",{class:"ph",text:"Watch on "+platformName(p.video)});
-    const pill=el("a",{class:"pill",href:"project.html#"+p.slug,"aria-label":p.title},[img]);
-    const info=el("div",{class:"info"},[
-      el("span",{class:"label",text:(CATS[p.category]||{}).label||""}),
-      el("h2",{text:p.title}),
-      el("span",{class:"sub",text:[p.client,p.year].filter(Boolean).join(", ")})]);
+  const slides=items.map((p,i)=>{
+    let img,href,info;
+    if(p.intro){
+      img=el("img",{src:SITE.photo,alt:SITE.name,draggable:"false"});
+      img.onerror=function(){img.replaceWith(el("span",{class:"ph",text:"Your photo here"}));};
+      href="#work";
+      info=el("div",{class:"info intro"},[el("span",{class:"label",text:"Portfolio"}),el("h2",{text:SITE.name}),
+        el("span",{class:"sub",text:SITE.role}),el("p",{class:"about",text:SITE.about}),
+        el("span",{class:"hint",text:list.length?"Scroll to see the work":""})]);
+    }else{
+      const t=bigThumb(p);
+      if(t){img=el("img",{src:t,alt:"",draggable:"false"});img.onerror=function(){const f=thumb(p);if(f&&img.src!==f)img.src=f;};}
+      else img=el("span",{class:"ph",text:"Watch on "+platformName(p.video)});
+      href="project.html#"+p.slug;
+      info=el("div",{class:"info"},[
+        el("span",{class:"label",text:(CATS[p.category]||{}).label||""}),
+        el("h2",{text:p.title}),
+        el("span",{class:"sub",text:[p.client,p.year].filter(Boolean).join(", ")})]);}
+    const pill=el("a",{class:"pill",href:href,"aria-label":p.intro?SITE.name:p.title},[img]);
     const s=el("section",{class:"slide"},[pill]);
     stage.append(s);stage.append(info);
-    pill.addEventListener("click",ev=>{if(i!==cur){ev.preventDefault();go(i);}});
+    pill.addEventListener("click",ev=>{
+      if(i!==cur){ev.preventDefault();go(i);}
+      else if(p.intro){ev.preventDefault();go(1);}});
     return{s:s,info:info};});
   main.append(stage);
-  let cur=0,lock=false;
   function paint(){
-    const p=list[cur],pal=p.color?{bg:p.color,fg:lum(p.color)>0.6?"#14171c":"#f5f3ef"}:PALETTE[cur%PALETTE.length];
+    const p=items[cur];
+    const pal=p.intro?PALETTE[2]:(p.color?{bg:p.color,fg:lum(p.color)>0.6?"#14171c":"#f5f3ef"}:PALETTE[(cur-off)%PALETTE.length]);
     document.body.style.setProperty("--stage",pal.bg);
     document.body.style.setProperty("--fg",pal.fg);
     slides.forEach((o,i)=>{const d=i-cur;
@@ -85,18 +99,19 @@ function showcase(list,heading){
       o.s.style.opacity=d===0?1:(Math.abs(d)===1?.25:0);
       o.s.style.pointerEvents=Math.abs(d)<=1?"auto":"none";
       o.info.classList.toggle("on",d===0);});}
-  function go(n){if(n<0||n>=list.length||n===cur)return;cur=n;paint();}
+  function go(n){if(n<0||n>=items.length||n===cur)return;cur=n;paint();}
   function step(dir){if(lock)return;lock=true;go(cur+dir);setTimeout(()=>lock=false,700);}
   window.addEventListener("wheel",ev=>{if(Math.abs(ev.deltaY)>20)step(ev.deltaY>0?1:-1);},{passive:true});
   window.addEventListener("keydown",ev=>{
     if(ev.key==="ArrowDown"||ev.key==="PageDown")step(1);
     if(ev.key==="ArrowUp"||ev.key==="PageUp")step(-1);});
+  window.addEventListener("hashchange",()=>{if(withIntro&&location.hash==="#work")go(1);});
   let y0=null;
   window.addEventListener("touchstart",ev=>{y0=ev.touches[0].clientY;},{passive:true});
   window.addEventListener("touchend",ev=>{if(y0===null)return;const dy=y0-ev.changedTouches[0].clientY;y0=null;if(Math.abs(dy)>45)step(dy>0?1:-1);});
   paint();}
 
-function home(list){showcase(list,SITE.name);}
+function home(list){showcase(list,SITE.name,true);}
 function category(list){
   const k=document.body.dataset.category;
   document.title=CATS[k].label+" | "+SITE.name;
