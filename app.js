@@ -58,7 +58,7 @@ function showcase(list,heading,withIntro){
   const main=document.getElementById("app");
   document.body.classList.add("show");
   if(!list.length&&!withIntro){main.append(el("div",{class:"stage-empty"},[el("h1",{text:heading||SITE.name}),
-    el("p",{text:"Nothing here yet. Add an entry to projects.json with the matching category."})]));return;}
+    el("p",{text:"Nothing here yet."})]));return;}
   const items=(withIntro?[{intro:true}]:[]).concat(list);
   const off=withIntro?1:0;
   let cur=(withIntro&&location.hash==="#work"&&list.length)?1:0,lock=false;
