@@ -30,7 +30,10 @@ function player(p){
       return el("div",{class:"player ig"},[f]);}}
   if(src){
     const f=el("iframe",{src:src,title:p.title,allow:"autoplay; encrypted-media; picture-in-picture; fullscreen",allowfullscreen:"",loading:"lazy"});
-    return el("div",{class:"player"+(p.orientation==="portrait"?" portrait":"")},[f]);}
+    const ar=p.aspect||(p.orientation==="portrait"?"9/16":"");
+    const box=el("div",{class:"player"},[f]);
+    if(ar){const q=ar.split("/").map(Number),n=q[0]/q[1];box.setAttribute("style","aspect-ratio:"+q[0]+"/"+q[1]+";width:min(100%,520px,calc(85svh * "+n+"));margin-inline:auto");}
+    return box;}
   const box=el("div",{class:"player fallback"},[el("a",{class:"btn",href:u,target:"_blank",rel:"noopener",text:"Watch the video"})]);
   const t=thumb(p);if(t)box.style.backgroundImage="url('"+t+"')";
   return box;}
