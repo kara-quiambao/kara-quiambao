@@ -30,7 +30,7 @@ function player(p){
       return el("div",{class:"player ig"},[f]);}}
   if(src){
     const f=el("iframe",{src:src,title:p.title,allow:"autoplay; encrypted-media; picture-in-picture; fullscreen",allowfullscreen:"",loading:"lazy"});
-    return el("div",{class:"player"},[f]);}
+    return el("div",{class:"player"+(p.orientation==="portrait"?" portrait":"")},[f]);}
   const box=el("div",{class:"player fallback"},[el("a",{class:"btn",href:u,target:"_blank",rel:"noopener",text:"Watch the video"})]);
   const t=thumb(p);if(t)box.style.backgroundImage="url('"+t+"')";
   return box;}

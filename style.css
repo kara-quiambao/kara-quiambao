@@ -89,3 +89,5 @@ header.site .name{font-family:var(--display);font-weight:400;letter-spacing:0}
 .info.intro .about{margin:.9rem 0 0;font-size:.98rem;line-height:1.5;opacity:.9}
 .info .hint{display:block;margin-top:1.25rem;font-size:.85rem;opacity:.7}
 @media (max-width:760px){.info .hint{display:none}.info.intro .about{font-size:.9rem;margin-top:.6rem}}
+
+.player.portrait{aspect-ratio:9/16;width:min(100%,420px,calc(85svh * 9 / 16));margin-inline:auto}
