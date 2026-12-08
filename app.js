@@ -1,6 +1,6 @@
 (function(){
 const CATS={advertising:{label:"Advertising",page:"advertising.html",blurb:"Campaigns and films made for brands."},personal:{label:"Personal projects",page:"personal.html",blurb:"Work made outside of client briefs."}};
-const SITE={name:"Kara Quiambao",role:"Creative Director & Copywriter",about:"A selection of works that brings together human insights, creative thinking, and thoughtful craft.",photo:"images/profile.jpg",email:"you@example.com"};
+const SITE={name:"Kara Quiambao",role:"Creative Director & Copywriter",about:"A selection of work that brings together human insights, creative thinking, and thoughtful craft.",photo:"images/profile.jpg",email:"you@example.com"};
 
 function el(tag,attrs,kids){const e=document.createElement(tag);
   for(const k in(attrs||{})){if(k==="text")e.textContent=attrs[k];else e.setAttribute(k,attrs[k]);}
